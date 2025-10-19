@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Тест — Сколько вы сидите в телефоне?</title>
+  <meta name="description" content="Учебный тест: узнайте, сколько времени вы проводите в телефоне и получите рекомендации." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN (браузер подгрузит при открытии сайта) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Тест: сколько вы сидите в телефоне?</h1>
+      <p class="lead">Пройди короткий тест, узнай свой уровень и получи рекомендации.</p>
+    </header>
+
+    <section class="quiz-card" id="quiz">
+      <div class="progress-row">
+        <div class="progress-info" id="progressInfo">Вопрос 1 из 10</div>
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="question-wrap" id="questionWrap" aria-live="polite">
+        <!-- Вопросы динамически вставляются сюда -->
+      </div>
+
+      <div class="controls">
+        <button id="prevBtn" class="btn ghost" aria-label="Предыдущий вопрос">← Назад</button>
+        <button id="nextBtn" class="btn primary" aria-label="Следующий вопрос">Далее →</button>
+      </div>
+    </section>
+
+    <section class="result-card hidden" id="resultCard" aria-live="polite">
+      <h2>Результат</h2>
+      <div class="result-summary" id="resultSummary"></div>
+
+      <div class="result-visuals">
+        <canvas id="resultChart" width="300" height="300" aria-label="Диаграмма результата"></canvas>
+
+        <div class="scale-wrap">
+          <div class="scale-labels">
+            <span>Низкая</span><span>Средняя</span><span>Высокая</span>
+          </div>
+          <div class="scale" id="scale">
+            <div class="scale-gradient"></div>
+            <div class="scale-arrow" id="scaleArrow" aria-hidden="true">▼</div>
+          </div>
+          <div class="scale-caption" id="scaleCaption"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="restartBtn" class="btn">Пройти снова</button>
+        <a id="downloadBtn" class="btn ghost" href="#" download="result.txt">Скачать результат</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Учебный проект — тест. Не является медицинским или профессиональным диагнозом.</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
